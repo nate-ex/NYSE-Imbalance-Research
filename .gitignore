@@ -1,0 +1,16 @@
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+
+# safety net: any accidental real-data-looking file that isn't the known
+# synthetic one gets caught by GIT_WORKFLOW.md's sanitization check before
+# commit, but block obvious accidents here too
+*.csv
+!data/synthetic/synthetic_imbalances.csv
