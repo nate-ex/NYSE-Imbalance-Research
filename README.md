@@ -1,48 +1,91 @@
-# NYSE Imbalance → SPY Close-Return Research (Methodology Demo)
+# How intraday backtests fool you
 
-A research framework for testing whether order-imbalance signals carry
-statistically robust, economically meaningful predictive power for equity
-index returns into the market close — built with an emphasis on avoiding
-the usual ways this kind of analysis fools itself (look-ahead bias,
-overfitting, multiple-testing inflation, regime-dependent "edges" that are
-really just noise).
+A simulation study of four common shortcuts in testing intraday trading
+signals: how often each one "finds" an edge that does not exist, and what
+the honest version costs in statistical power.
 
-**This repo contains methodology and architecture only.** All data here
-is synthetic (`data/synthetic/`), generated to match the shape of a real
-proprietary feed without encoding any of its actual statistical
-properties. See `docs/methodology.md` for the real research write-up.
+**All data here is synthetic.** The true edge is set in code, so every method
+can be graded against a known answer. Nothing in this repo is evidence about
+a real market or a real trading signal.
 
-## Why this exists
+## Results
 
-Most retail/naive backtests of intraday signals fail for boring,
-avoidable reasons: leakage from using future information, cross-validation
-schemes that don't respect time ordering, p-hacking across too many
-parameter choices, and reporting backtest Sharpe without transaction
-costs. This project's core contribution isn't a specific trading signal —
-it's a CV/validation harness (`src/time_series_cv.py`) and a set of
-robustness checks (`src/stats_helpers.py`) designed specifically to catch
-those failure modes in intraday financial data, plus the discipline of
-pre-registering hypotheses before looking at results (see
-`docs/methodology.md`).
+| Shortcut | What happened with no true edge | Honest version |
+|---|---|---|
+| Treat every minute as independent | Significant at 5% in **49%** of simulations | Swap whole days: **4.6%** |
+| Report the best of 50 variants | Significant in **38%** of simulations, median best Sharpe 1.45 | Correct for the search: **6.0%** |
+| Shuffled K-fold with overlapping labels | Out-of-fold correlation of **+0.59** from noise | Walk-forward: **-0.01** |
+| Ignore trading costs | A real, significant edge shows Sharpe 3.4 | Break-even is 1.14 bps per round trip |
+
+![False positive rates for row-level and uncorrected tests](results/false_positives.png)
+
+![Leakage by splitter, and Sharpe against cost](results/leakage_and_costs.png)
+
+**Honesty costs power.** At an edge of 0.04 bps per minute, the day-swap test
+finds the effect 44% of the time. The row-level test reports 88%, but since it
+also reports 49% when nothing is there, that number means little.
+
+**One effect did not show up.** Purged K-fold trains on data from after the
+test block, so it could look too good when volatility drifts. In the
+experiment built to show this, its volatility forecast error matched
+walk-forward (0.352 against 0.351 at the largest drift). The two splitters are
+kept separate because they answer different questions, not because this study
+shows a gap.
+
+## Method
+
+Each simulated day has 120 one-minute steps. The signal is a persistent AR(1)
+process. Returns are Student-t with volatility that clusters across days.
+Labels are 10-minute forward returns, so neighbouring rows share up to 90% of
+their label. That overlap, together with the persistent signal, is what breaks
+row-level statistics.
+
+- **Day-swap test:** reassign whole days of signal to other days' returns.
+  This keeps the dependence within each day and breaks only the link under test.
+- **Search correction:** compare the best Sharpe with the null distribution of
+  the *best* Sharpe across all variants, flipping day signs jointly.
+- **Walk-forward:** train only on rows whose labels are known before the test
+  block starts. Blocks never split a day.
+- **P-values** use `(b + 1) / (m + 1)`, so none can be exactly zero.
+
+Error bars in the figures are 95% Wilson intervals. The null experiments use
+2,000 simulations (row-level against day-swap), 1,000 (search) and 30 (leakage).
+
+## Run it
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate   # Python 3.13
+pip install -r requirements.txt
+python -m pytest
+python -m experiments.run_study --quick --out /tmp/results   # seconds
+python -m experiments.run_study                              # about 5 minutes
+```
+
+Seeds are fixed. The full run rewrites the tables in `results/`.
 
 ## Layout
 
-- `src/time_series_cv.py` — purged, embargoed walk-forward CV. Standard
-  k-fold leaks on this kind of data; this doesn't.
-- `src/stats_helpers.py` — block bootstrap CIs, permutation tests, and a
-  placebo-shuffle test for validating a strategy's P&L isn't just noise.
-- `src/data_validation.py` — schema/sanity checks for imbalance-shaped
-  data.
-- `src/synthetic_imbalance_generator.py` — generates the demo dataset in
-  `data/synthetic/`.
-- `docs/methodology.md` — the actual research approach and findings
-  write-up (kept current as the real, private research progresses —
-  numbers here are illustrative, not the real results).
+| Path | Contents |
+|---|---|
+| `validation/splits.py` | Walk-forward and purged K-fold splitters |
+| `validation/inference.py` | Day-swap test, search correction, day bootstrap |
+| `validation/synthetic.py` | Data generator with a planted edge |
+| `experiments/run_study.py` | The five experiments |
+| `tests/` | Leakage, false-positive-rate and power checks |
 
-## Running the demo
+## Limitations
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python src/synthetic_imbalance_generator.py   # regenerate demo data
-```
+- The simulator has no intraday volatility pattern, jumps, or bid-ask bounce.
+  The size of each effect depends on the persistence and overlap chosen here.
+- The search correction assumes daily P&L is symmetric around zero under the
+  null, which is false for strongly skewed strategies.
+- Costs are a flat charge per round trip. There is no market impact.
+- The cost experiment is one simulated history, not a distribution.
+
+## References
+
+- M. López de Prado, *Advances in Financial Machine Learning*, Wiley, 2018 (purging and embargo).
+- B. Phipson and G. Smyth, "Permutation P-values Should Never Be Zero," 2010.
+- H. White, "A Reality Check for Data Snooping," *Econometrica*, 2000 (testing the best of many).
+
+Developed by Nathan Exelbirt.

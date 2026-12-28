@@ -1,0 +1,91 @@
+sim,splitter,oos_corr
+0,shuffled K-fold,0.605527
+0,purged K-fold,0.0105706
+0,walk-forward,0.00282047
+1,shuffled K-fold,0.598892
+1,purged K-fold,-0.0192061
+1,walk-forward,-0.0241872
+2,shuffled K-fold,0.591278
+2,purged K-fold,-0.0180601
+2,walk-forward,-0.0205344
+3,shuffled K-fold,0.589209
+3,purged K-fold,0.000462257
+3,walk-forward,0.0184573
+4,shuffled K-fold,0.580002
+4,purged K-fold,-0.0379817
+4,walk-forward,-0.0388531
+5,shuffled K-fold,0.556813
+5,purged K-fold,-0.075676
+5,walk-forward,-0.0447494
+6,shuffled K-fold,0.595486
+6,purged K-fold,-0.00590892
+6,walk-forward,0.00139247
+7,shuffled K-fold,0.592214
+7,purged K-fold,-0.0176465
+7,walk-forward,-0.0298867
+8,shuffled K-fold,0.588363
+8,purged K-fold,-0.000755955
+8,walk-forward,-0.0108779
+9,shuffled K-fold,0.611551
+9,purged K-fold,0.0229305
+9,walk-forward,0.0373186
+10,shuffled K-fold,0.59655
+10,purged K-fold,-0.0160768
+10,walk-forward,-0.0234602
+11,shuffled K-fold,0.582058
+11,purged K-fold,-0.0239651
+11,walk-forward,-0.0163592
+12,shuffled K-fold,0.582745
+12,purged K-fold,0.0155908
+12,walk-forward,0.0217736
+13,shuffled K-fold,0.595827
+13,purged K-fold,-0.000832117
+13,walk-forward,0.0108145
+14,shuffled K-fold,0.578789
+14,purged K-fold,-0.0114921
+14,walk-forward,-0.00556385
+15,shuffled K-fold,0.587966
+15,purged K-fold,0.0155254
+15,walk-forward,-0.00721954
+16,shuffled K-fold,0.598164
+16,purged K-fold,-0.0229142
+16,walk-forward,-0.00249487
+17,shuffled K-fold,0.593272
+17,purged K-fold,-0.0141539
+17,walk-forward,-0.0198737
+18,shuffled K-fold,0.605553
+18,purged K-fold,0.0438041
+18,walk-forward,0.00361934
+19,shuffled K-fold,0.613073
+19,purged K-fold,-0.000594587
+19,walk-forward,0.0197356
+20,shuffled K-fold,0.605964
+20,purged K-fold,-0.0448493
+20,walk-forward,-0.0409086
+21,shuffled K-fold,0.585422
+21,purged K-fold,0.00801641
+21,walk-forward,0.000833363
+22,shuffled K-fold,0.601409
+22,purged K-fold,0.000480521
+22,walk-forward,0.00447061
+23,shuffled K-fold,0.582727
+23,purged K-fold,-0.032266
+23,walk-forward,-0.0672404
+24,shuffled K-fold,0.591813
+24,purged K-fold,-0.0238693
+24,walk-forward,0.0018851
+25,shuffled K-fold,0.561955
+25,purged K-fold,-0.000704936
+25,walk-forward,-0.00150601
+26,shuffled K-fold,0.578857
+26,purged K-fold,-0.00977793
+26,walk-forward,-0.0330832
+27,shuffled K-fold,0.587273
+27,purged K-fold,-0.0437285
+27,walk-forward,-0.0262613
+28,shuffled K-fold,0.580877
+28,purged K-fold,0.012208
+28,walk-forward,0.0193025
+29,shuffled K-fold,0.600606
+29,purged K-fold,-0.0313957
+29,walk-forward,-0.0245891

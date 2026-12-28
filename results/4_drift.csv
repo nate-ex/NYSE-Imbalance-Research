@@ -1,0 +1,7 @@
+vol_drift,splitter,abs_log_error,se,n_sims
+0,purged K-fold,0.180541,0.00404718,200
+0,walk-forward,0.19374,0.0044129,200
+0.5,purged K-fold,0.231128,0.00589972,200
+0.5,walk-forward,0.240337,0.00563351,200
+1,purged K-fold,0.352464,0.00716987,200
+1,walk-forward,0.351409,0.00681949,200
