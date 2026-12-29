@@ -10,12 +10,17 @@ a real market or a real trading signal.
 
 ## Results
 
-| Shortcut | What happened with no true edge | Honest version |
+With no true edge in the data:
+
+| Shortcut | What it reports | Honest version |
 |---|---|---|
 | Treat every minute as independent | Significant at 5% in **49%** of simulations | Swap whole days: **4.6%** |
 | Report the best of 50 variants | Significant in **38%** of simulations, median best Sharpe 1.45 | Correct for the search: **6.0%** |
-| Shuffled K-fold with overlapping labels | Out-of-fold correlation of **+0.59** from noise | Walk-forward: **-0.01** |
-| Ignore trading costs | A real, significant edge shows Sharpe 3.4 | Break-even is 1.14 bps per round trip |
+| Shuffled K-fold with overlapping labels | Out-of-fold correlation of **+0.59** | Walk-forward: **-0.01** |
+
+With a small real edge, ignoring trading costs is the trap. The signal is
+significant (p = 0.001) and shows a Sharpe of 3.4 before costs, but it breaks
+even at 1.14 bps per round trip and loses money beyond that.
 
 ![False positive rates for row-level and uncorrected tests](results/false_positives.png)
 
@@ -88,4 +93,4 @@ Seeds are fixed. The full run rewrites the tables in `results/`.
 - B. Phipson and G. Smyth, "Permutation P-values Should Never Be Zero," 2010.
 - H. White, "A Reality Check for Data Snooping," *Econometrica*, 2000 (testing the best of many).
 
-Developed by Nathan Exelbirt.
+MIT license. Developed by Nathan Exelbirt.
