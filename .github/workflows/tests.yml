@@ -16,3 +16,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python -m experiments.run_study --quick --out /tmp/results
+      - run: python -m experiments.run_imbalance_study --quick --out /tmp/results

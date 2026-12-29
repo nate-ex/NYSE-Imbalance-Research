@@ -57,7 +57,8 @@ def draw_all(t: dict, out: Path) -> None:
                        ha="center", fontsize=9)
     ax[0].axhline(0, color=MUTED, lw=1, ls="--")
     ax[0].set_xticks(range(3), names)
-    ax[0].set(xlim=(-0.5, 2.5), ylim=(-0.12, 0.7), ylabel="Out-of-fold correlation", title="Skill found in pure noise, by splitter")
+    ax[0].set(xlim=(-0.5, 2.5), ylim=(-0.12, 0.7), ylabel="Out-of-fold correlation",
+              title="Skill found in pure noise, by splitter")
 
     c = t["5_costs"]
     ax[1].plot(c["round_trip_cost_bps"], c["sharpe"], color=BLUE, lw=2)
@@ -69,4 +70,33 @@ def draw_all(t: dict, out: Path) -> None:
         ax[1].annotate(f"break-even {be:.2f} bps", (be, 0), xytext=(8, 8), textcoords="offset points")
     ax[1].set(xlabel="Round-trip cost (bps)", ylabel="Annualized Sharpe", title="A real edge can still be untradeable")
     fig.savefig(out / "leakage_and_costs.png", dpi=160)
+    plt.close(fig)
+
+
+def draw_imbalance(false, found, out: Path) -> None:
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.4), layout="constrained")
+    y = np.arange(len(false))[::-1]
+    v = false["share_with_false_claim"].to_numpy()
+    ax[0].barh(y, v, height=0.55, color=[ORANGE, ORANGE, BLUE, BLUE])
+    for yi, vi in zip(y, v, strict=True):
+        ax[0].annotate(f"{vi:.1%}", (max(vi, 0.05), yi), xytext=(6, 0), textcoords="offset points", va="center")
+    ax[0].axvline(0.05, color=MUTED, lw=1, ls="--")
+    ax[0].set_yticks(y, false["procedure"])
+    ax[0].set(xlim=(0, 1.12), xlabel="Studies claiming at least one effect (dashed line: 5%)",
+              title="Nothing is there: how often is something found?")
+
+    d = found.sort_values(["planted", "survives"])
+    y = np.arange(len(d))
+    ax[1].barh(y, d["survives"], height=0.6, color=np.where(d["planted"], BLUE, "#b8b8b8"))
+    for yi, vi in zip(y, d["survives"], strict=True):
+        ax[1].annotate(f"{vi:.0%}", (vi, yi), xytext=(5, 0), textcoords="offset points", va="center")
+    names = {"D1": "Level", "D2": "Level / volume", "D3": "Persistence", "D4": "5-minute change (planted)",
+             "D5": "Breadth", "D6": "Agreement", "D7": "Divergence", "S1": "Size of level (planted)",
+             "S2": "Size of change", "S3": "Size of breadth"}
+    ax[1].set_yticks(y, [f"{i}  {names[i]}" for i in d["id"]])
+    ax[1].set(xlim=(0, 1.12), xlabel="Studies where the effect survives Holm's correction",
+              title="Two effects are planted: are they found?")
+    for a in ax:
+        a.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    fig.savefig(out / "imbalance_study.png", dpi=160)
     plt.close(fig)

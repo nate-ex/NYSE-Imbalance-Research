@@ -1,0 +1,5 @@
+procedure,studies,share_with_false_claim
+"Row-level tests, no correction",500,0.99
+"Day-level tests, no correction",500,0.366
+Day-level tests with Holm,500,0.04
+"Holm, then one holdout look",500,0.002

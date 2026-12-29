@@ -1,0 +1,11 @@
+id,claim,survives,confirmed,mean_effect_bps,planted,studies
+D1,Net buying pushes the index up,0.38,0.14,-0.6219,False,200
+D2,Scaling by normal volume sharpens the signal,0.015,0,0.125,False,200
+D3,A long-standing imbalance matters more than a fresh one,0.07,0.015,-0.3469,False,200
+D4,"A growing imbalance predicts, beyond its level",0.935,0.625,0.9825,True,200
+D5,Agreement across stocks matters beyond dollars,0.015,0,0.1044,False,200
+D6,The same sign at several lookbacks predicts,0.03,0.005,-0.2257,False,200
+D7,Price catches up when it has not followed flow,0.005,0,-0.00802,False,200
+S1,Large imbalances come before larger moves,1,0.96,1.217,True,200
+S2,Fast-changing imbalances come before larger moves,0.01,0,0.06723,False,200
+S3,One-sided participation comes before larger moves,0.01,0,-0.007755,False,200

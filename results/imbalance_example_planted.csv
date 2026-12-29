@@ -1,0 +1,11 @@
+id,claim,effect_bps,ci_lo,ci_hi,p,p_row_level,same_sign_quarters,p_holm,survives,verdict,holdout_effect_bps,holdout_p,trades,hit_rate,breakeven_bps
+D1,Net buying pushes the index up,-0.7397,-1.703,0.2463,0.04,2.562e-11,4,0.32,False,rejected,,,,,
+D2,Scaling by normal volume sharpens the signal,-0.4414,-1.238,0.3607,0.193,6.793e-05,3,1,False,rejected,,,,,
+D3,A long-standing imbalance matters more than a fresh one,-0.06225,-0.8551,0.7908,0.866,0.5743,3,1,False,rejected,,,,,
+D4,"A growing imbalance predicts, beyond its level",0.9516,0.4674,1.485,0.001,8.268e-18,4,0.01,True,"confirmed, tradeable",1.1,0.001,82,0.4878,1.004
+D5,Agreement across stocks matters beyond dollars,-0.1774,-0.7808,0.4787,0.574,0.1094,2,1,False,rejected,,,,,
+D6,The same sign at several lookbacks predicts,-0.2757,-0.8724,0.375,0.392,0.01284,3,1,False,rejected,,,,,
+D7,Price catches up when it has not followed flow,-0.1189,-0.6674,0.4744,0.684,0.2834,2,1,False,rejected,,,,,
+S1,Large imbalances come before larger moves,1.078,0.5616,1.653,0.001,3.558e-50,4,0.01,True,"confirmed, size only",1.23,0.001,,,
+S2,Fast-changing imbalances come before larger moves,-0.07905,-0.307,0.1966,0.546,0.2731,3,1,False,rejected,,,,,
+S3,One-sided participation comes before larger moves,0.01171,-0.3534,0.3853,0.945,0.871,2,1,False,rejected,,,,,
